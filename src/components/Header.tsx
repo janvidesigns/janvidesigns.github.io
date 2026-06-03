@@ -1,6 +1,6 @@
 "use client";
 
-import { featuredWork, nav, site } from "@/lib/content";
+import { nav, site } from "@/lib/content";
 import { useEffect, useState } from "react";
 
 export function Header() {
@@ -8,132 +8,117 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const linkClass = scrolled
+    ? "text-ink-soft hover:text-ink"
+    : "text-paper/80 hover:text-paper";
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-line bg-paper/95 backdrop-blur-md"
-          : "bg-ink/80 backdrop-blur-sm"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "border-b border-line bg-paper/90 backdrop-blur-sm" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-6 px-5 py-4 md:px-10 lg:px-14">
+      <div className="mx-auto flex h-14 max-w-[90rem] items-center justify-between px-5 md:h-16 md:px-10 lg:px-14">
         <a
           href="#top"
-          className={`font-display text-lg font-semibold tracking-tight transition-colors ${
-            scrolled ? "text-ink" : "text-paper"
-          }`}
+          className={`font-display text-lg font-light tracking-tight ${linkClass}`}
         >
           {site.shortName}
           <span className="text-accent">.</span>
         </a>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          <div className="flex items-center gap-6">
-            <span
-              className={`label-caps ${scrolled ? "text-muted" : "text-paper/50"}`}
-            >
-              Work
-            </span>
-            {featuredWork.map((item) => (
-              <a
-                key={item.slug}
-                href={`#${item.slug}`}
-                className={`text-sm font-semibold tracking-wide transition-colors ${
-                  scrolled
-                    ? "text-ink-soft hover:text-accent"
-                    : "text-paper/90 hover:text-accent"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <nav className="flex items-center gap-1" aria-label="Main">
-            {nav.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  scrolled
-                    ? "text-ink-soft hover:text-accent"
-                    : "text-paper/70 hover:text-paper"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <a
-          href={site.behance}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`hidden text-sm font-semibold transition-colors md:inline-flex ${
-            scrolled
-              ? "text-accent hover:opacity-80"
-              : "text-paper hover:text-accent"
-          }`}
+        <nav
+          className="hidden items-center gap-8 md:flex"
+          aria-label="Main"
         >
-          Behance →
-        </a>
+          {nav.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`text-sm font-light transition-colors ${linkClass}`}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={site.behance}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`text-sm font-light transition-colors ${linkClass}`}
+          >
+            Behance
+          </a>
+        </nav>
 
         <button
           type="button"
-          className={`flex size-10 items-center justify-center rounded-md border lg:hidden ${
-            scrolled ? "border-line text-ink" : "border-line-on-dark text-paper"
-          }`}
+          className={`flex size-9 items-center justify-center md:hidden ${linkClass}`}
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden>
-            <path
-              d="M0 1h18M0 7h18M0 13h18"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
+          {open ? (
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+              <path
+                d="M5 5l10 10M15 5L5 15"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden>
+              <path
+                d="M0 1h20M0 6h20M0 11h20"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
+            </svg>
+          )}
         </button>
       </div>
 
       {open && (
         <nav
-          className="border-t border-line bg-paper px-5 py-5 lg:hidden"
+          className="border-t border-line bg-paper px-5 py-6 md:hidden"
           aria-label="Mobile"
         >
-          <p className="label-caps mb-3 text-muted">Work</p>
-          <ul className="mb-4 flex flex-col gap-2">
-            {featuredWork.map((item) => (
-              <li key={item.slug}>
-                <a
-                  href={`#${item.slug}`}
-                  className="text-base font-semibold text-ink"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ul className="flex flex-col gap-1 border-t border-line pt-4">
+          <ul className="flex flex-col gap-4">
             {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="block py-2 text-sm font-medium text-ink-soft"
+                  className="font-display text-2xl font-light text-ink"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={site.behance}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-display text-2xl font-light text-ink"
+                onClick={() => setOpen(false)}
+              >
+                Behance
+              </a>
+            </li>
           </ul>
         </nav>
       )}

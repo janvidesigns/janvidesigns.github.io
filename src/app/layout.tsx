@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import { Gilda_Display, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const gildaDisplay = Gilda_Display({
+  variable: "--font-gilda",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400"],
 });
 
 const hanken = Hanken_Grotesk({
   variable: "--font-hanken",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${hanken.variable} h-full antialiased`}
+      className={`${gildaDisplay.variable} ${hanken.variable} h-full antialiased`}
     >
-      <body className="min-h-full font-[family-name:var(--font-hanken)]">
+      <body className="min-h-full font-light font-[family-name:var(--font-hanken)]">
         {children}
       </body>
     </html>

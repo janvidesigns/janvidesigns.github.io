@@ -20,7 +20,7 @@ export function Experience() {
       className="scroll-mt-20 border-t border-line bg-ink py-16 text-paper md:py-24"
     >
       <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
-        <h2 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
+        <h2 className="font-display text-4xl font-light tracking-tight md:text-5xl">
           Experience
         </h2>
         <p className="mt-4 max-w-xl text-paper/65">
@@ -38,7 +38,7 @@ export function Experience() {
                 <p className="text-sm font-semibold text-paper/50">
                   {job.period}
                 </p>
-                <h3 className="font-display mt-2 text-xl font-semibold">
+                <h3 className="font-display mt-2 text-xl font-light">
                   {job.company}
                 </h3>
                 {job.context && (

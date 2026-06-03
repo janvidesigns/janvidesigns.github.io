@@ -12,7 +12,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <p className="label-caps text-accent">{site.role}</p>
 
-            <h1 className="font-display mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-semibold leading-[0.95] tracking-tight">
+            <h1 className="font-display mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-light leading-[0.95] tracking-tight">
               {site.headline}
             </h1>
 

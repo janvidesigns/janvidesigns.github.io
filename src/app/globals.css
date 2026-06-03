@@ -22,7 +22,7 @@
   --color-line-on-dark: var(--line-on-dark);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --font-display: var(--font-bricolage);
+  --font-display: var(--font-gilda);
   --font-body: var(--font-hanken);
 }
 
@@ -58,12 +58,18 @@ body {
   text-transform: uppercase;
 }
 
+.font-display {
+  font-family: var(--font-gilda), Georgia, serif;
+  font-weight: 300;
+  font-synthesis: none;
+}
+
 .headline-editorial {
-  font-family: var(--font-bricolage), sans-serif;
+  font-family: var(--font-gilda), Georgia, serif;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 600;
+  font-weight: 300;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 

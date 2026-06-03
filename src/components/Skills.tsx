@@ -6,7 +6,7 @@ export function Skills() {
       <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
         <div className="grid gap-16 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            <h2 className="font-display text-3xl font-light tracking-tight text-ink md:text-4xl">
               Skills & tools
             </h2>
             <div className="mt-10 grid gap-10 sm:grid-cols-2">
@@ -34,7 +34,7 @@ export function Skills() {
 
           <div className="space-y-12">
             <div>
-              <h3 className="font-display text-xl font-semibold text-ink">
+              <h3 className="font-display text-xl font-light text-ink">
                 Education
               </h3>
               {education.map((item) => (
@@ -48,13 +48,13 @@ export function Skills() {
               ))}
             </div>
             <div>
-              <h3 className="font-display text-xl font-semibold text-ink">
+              <h3 className="font-display text-xl font-light text-ink">
                 Certificates
               </h3>
               <ul className="mt-4 space-y-4">
                 {certificates.map((cert) => (
                   <li key={cert.num} className="flex gap-3">
-                    <span className="font-display text-sm font-semibold text-accent">
+                    <span className="font-display text-sm font-light text-accent">
                       {cert.num}
                     </span>
                     <div>

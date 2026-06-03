@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </header>
 
       <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-        <p className="font-display text-2xl font-semibold text-accent">
+        <p className="font-display text-2xl font-light text-accent">
           # {study.title.toLowerCase()}
         </p>
         <h1 className="headline-editorial mt-6 text-ink">{study.headline}</h1>

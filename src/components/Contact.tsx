@@ -8,10 +8,10 @@ export function Contact() {
     >
       <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
         <p className="label-caps text-muted">Open to work</p>
-        <h2 className="font-display mt-4 text-[clamp(2rem,6vw,4rem)] font-semibold leading-tight tracking-tight text-ink">
+        <h2 className="font-display mt-4 text-[clamp(2rem,6vw,4rem)] font-light leading-tight tracking-tight text-ink">
           Need help with a product, flow, or design system?
         </h2>
-        <h3 className="font-display mt-2 text-[clamp(2rem,6vw,4rem)] font-semibold leading-tight tracking-tight text-accent">
+        <h3 className="font-display mt-2 text-[clamp(2rem,6vw,4rem)] font-light leading-tight tracking-tight text-accent">
           Let&apos;s talk.
         </h3>
 

@@ -12,7 +12,7 @@ export function NameMarquee() {
         className="marquee-item flex shrink-0 items-center gap-10 md:gap-16"
       >
         <span
-          className="font-display text-[320px] font-light leading-none tracking-tight text-paper"
+          className="font-display text-[120px] font-light leading-none tracking-tight text-paper"
           style={{ letterSpacing: "0.01em" }}
         >
           {label}

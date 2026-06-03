@@ -5,7 +5,7 @@ export function DeepDives() {
   return (
     <section id="work" className="scroll-mt-20">
       <div className="mx-auto max-w-[90rem] px-5 pt-20 md:px-10 md:pt-28 lg:px-14">
-        <h2 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+        <h2 className="font-display text-4xl font-light tracking-tight text-ink md:text-5xl">
           Deep dives
         </h2>
         <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-ink-soft md:text-lg">
@@ -26,7 +26,7 @@ export function DeepDives() {
             <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
                 <div>
-                  <p className="font-display text-2xl font-semibold text-accent md:text-3xl">
+                  <p className="font-display text-2xl font-light text-accent md:text-3xl">
                     # {study.title.toLowerCase()}
                   </p>
                   <h3 className="headline-editorial mt-6 text-ink">
