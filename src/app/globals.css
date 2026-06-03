@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf7f0;
+  --bg: #e7e0d2;
+  --ink: #2b2723;
+  --ink-soft: #4c463f;
+  --muted: #938a7d;
+  --line: rgba(43, 39, 35, 0.13);
+  --line-on-dark: rgba(250, 247, 240, 0.12);
+  --accent: #cf5a3f;
+  --accent-soft: rgba(207, 90, 63, 0.1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-on-dark: var(--line-on-dark);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-hanken);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Editorial uppercase labels (Sagar-style) */
+.label-caps {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.headline-editorial {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Gentle wave river (hero) — motion via SVG animateTransform */
+.waves {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waves animateTransform {
+    display: none;
+  }
+}
+
+/* जानवी marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .marquee-group:last-child {
+    display: none;
+  }
+}
