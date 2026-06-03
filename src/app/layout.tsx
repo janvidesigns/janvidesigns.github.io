@@ -1,3 +1,5 @@
+import { site } from "@/lib/content";
+import { siteUrl } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { Gilda_Display, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -15,14 +17,21 @@ const hanken = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Janvi Bahira — UI/UX Product Designer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${site.name} — UI/UX Product Designer`,
+    template: `%s · ${site.name}`,
+  },
   description:
-    "UI/UX designer in Mumbai. Deep dives on POS, mobile booking, and design systems — product, web, and mobile.",
+    "UI/UX designer in Mumbai. Case studies, experience, and contact for product, web, and mobile design.",
   openGraph: {
-    title: "Janvi Bahira — UI/UX Product Designer",
-    description:
-      "Helping teams ship thoughtful product, web, and mobile experiences.",
     type: "website",
+    locale: "en_IN",
+    siteName: site.name,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

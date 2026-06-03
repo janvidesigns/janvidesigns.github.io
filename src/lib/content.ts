@@ -47,11 +47,11 @@ export const featuredWork = [
 ];
 
 export const nav = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-];
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/experience", label: "Experience" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export const contactLinks: ContactLink[] = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },

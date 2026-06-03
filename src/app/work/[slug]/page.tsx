@@ -1,4 +1,6 @@
+import { PageShell } from "@/components/PageShell";
 import { caseStudies, site } from "@/lib/content";
+import { createPageMetadata, siteUrl } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,10 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((s) => s.slug === slug);
   if (!study) return { title: "Case study" };
-  return {
-    title: `${study.title} — ${site.name}`,
+
+  return createPageMetadata({
+    title: `${study.title} — Case Study — ${site.name}`,
     description: study.summary,
-  };
+    path: `/work/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -24,31 +28,35 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = caseStudies.find((s) => s.slug === slug);
   if (!study) notFound();
 
-  return (
-    <div className="min-h-screen bg-paper">
-      <header className="border-b border-line bg-ink text-paper">
-        <div className="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-5 md:px-10 lg:px-14">
-          <Link
-            href="/#work"
-            className="text-sm font-semibold text-paper/80 transition-colors hover:text-accent"
-          >
-            ← Back to work
-          </Link>
-          {study.href && (
-            <a
-              href={study.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-accent"
-            >
-              Behance →
-            </a>
-          )}
-        </div>
-      </header>
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: study.title,
+    description: study.summary,
+    author: {
+      "@type": "Person",
+      name: site.name,
+      url: siteUrl,
+    },
+    dateCreated: study.period,
+    url: `${siteUrl}/work/${study.slug}`,
+  };
 
-      <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-        <p className="font-display text-2xl font-light text-accent">
+  return (
+    <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <article className="mx-auto max-w-3xl px-5 py-12 pt-24 md:px-8 md:py-20 md:pt-28">
+        <Link
+          href="/work"
+          className="text-sm font-light text-ink-soft transition-colors hover:text-accent"
+        >
+          ← All work
+        </Link>
+
+        <p className="font-display mt-8 text-2xl font-light text-accent">
           # {study.title.toLowerCase()}
         </p>
         <h1 className="headline-editorial mt-6 text-ink">{study.headline}</h1>
@@ -67,7 +75,7 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </div>
 
-        <div className="mt-12 aspect-video rounded-2xl border border-dashed border-line bg-bg flex items-center justify-center">
+        <div className="mt-12 flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line bg-bg">
           <p className="text-sm text-muted">Add case study visuals here</p>
         </div>
 
@@ -97,19 +105,29 @@ export default async function CaseStudyPage({ params }: Props) {
 
         <div className="mt-14 flex flex-wrap gap-4">
           <Link
-            href="/#work"
-            className="inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper"
+            href="/work"
+            className="inline-flex rounded-full bg-ink px-6 py-3 text-sm font-normal text-paper"
           >
-            All deep dives
+            All case studies
           </Link>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
+          <Link
+            href="/contact"
+            className="inline-flex rounded-full border border-line px-6 py-3 text-sm font-normal text-ink hover:border-accent hover:text-accent"
           >
             Get in touch
-          </a>
+          </Link>
+          {study.href && (
+            <a
+              href={study.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-full border border-line px-6 py-3 text-sm font-normal text-ink hover:border-accent hover:text-accent"
+            >
+              Behance
+            </a>
+          )}
         </div>
       </article>
-    </div>
+    </PageShell>
   );
 }

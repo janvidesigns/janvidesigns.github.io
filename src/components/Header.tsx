@@ -1,11 +1,15 @@
 "use client";
 
 import { nav, site } from "@/lib/content";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const onHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -15,43 +19,52 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  const linkClass = scrolled
-    ? "text-ink-soft hover:text-ink"
-    : "text-paper/80 hover:text-paper";
+  const transparent = onHome && !scrolled;
+  const linkClass = transparent
+    ? "text-paper/80 hover:text-paper"
+    : "text-ink-soft hover:text-ink";
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-paper/90 backdrop-blur-sm" : "bg-transparent"
+        transparent
+          ? "bg-transparent"
+          : "border-b border-line bg-paper/90 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-14 max-w-[90rem] items-center justify-between px-5 md:h-16 md:px-10 lg:px-14">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className={`font-display text-lg font-light tracking-tight ${linkClass}`}
         >
           {site.shortName}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
-        <nav
-          className="hidden items-center gap-8 md:flex"
-          aria-label="Main"
-        >
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {nav.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`text-sm font-light transition-colors ${linkClass}`}
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`text-sm font-light transition-colors ${linkClass} ${
+                isActive(item.href) ? "!text-accent" : ""
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <a
             href={site.behance}
@@ -98,14 +111,15 @@ export function Header() {
         >
           <ul className="flex flex-col gap-4">
             {nav.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className="font-display text-2xl font-light text-ink"
-                  onClick={() => setOpen(false)}
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`font-display text-2xl font-light ${
+                    isActive(item.href) ? "text-accent" : "text-ink"
+                  }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
@@ -114,7 +128,6 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-display text-2xl font-light text-ink"
-                onClick={() => setOpen(false)}
               >
                 Behance
               </a>

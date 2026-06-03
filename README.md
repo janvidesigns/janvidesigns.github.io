@@ -2,14 +2,18 @@
 
 Next.js portfolio site for [janvidesigns.github.io](https://janvidesigns.github.io), based on the original résumé HTML design.
 
-## Sections
+## Routes (SEO-friendly)
 
-- **Hero** — Name, role, contact, tagline
-- **Case studies** — Project cards with outcomes and detail pages
-- **Work experience** — Full job history from résumé
-- **Skills** — Design, tools, AI, front end
-- **Education & certificates**
-- **Contact** — Email, Behance, phone, location
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/about` | About, skills, education |
+| `/work` | Case studies |
+| `/work/[slug]` | Case study detail |
+| `/experience` | Work history |
+| `/contact` | Contact |
+
+Also: `/sitemap.xml`, `/robots.txt`
 
 ## Getting started
 

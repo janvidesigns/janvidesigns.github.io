@@ -1,27 +1,21 @@
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
-import { DeepDives } from "@/components/DeepDives";
-import { Experience } from "@/components/Experience";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { HomeCta } from "@/components/HomeCta";
 import { Hero } from "@/components/Hero";
-import { HeroAbout } from "@/components/HeroAbout";
-import { Skills } from "@/components/Skills";
+import { PageShell } from "@/components/PageShell";
+import { site } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
 
-export default function Home() {
+export const metadata: Metadata = createPageMetadata({
+  title: `${site.name} — UI/UX Product Designer`,
+  description: site.tagline,
+  path: "/",
+});
+
+export default function HomePage() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <HeroAbout />
-        <About />
-        <DeepDives />
-        <Experience />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <PageShell>
+      <Hero />
+      <HomeCta />
+    </PageShell>
   );
 }

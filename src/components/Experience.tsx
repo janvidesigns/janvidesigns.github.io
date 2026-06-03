@@ -4,7 +4,7 @@ function highlightMetrics(text: string) {
   const parts = text.split(/(\d+[kK]?\+?%?|\d+%)/g);
   return parts.map((part, i) =>
     /^\d+[kK]?\+?%?$|^\d+%$/.test(part) ? (
-      <strong key={i} className="font-bold text-ink">
+      <strong key={i} className="font-bold text-paper">
         {part}
       </strong>
     ) : (
@@ -15,20 +15,9 @@ function highlightMetrics(text: string) {
 
 export function Experience() {
   return (
-    <section
-      id="experience"
-      className="scroll-mt-20 border-t border-line bg-ink py-16 text-paper md:py-24"
-    >
+    <section className="bg-ink py-16 text-paper md:py-24">
       <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
-        <h2 className="font-display text-4xl font-light tracking-tight md:text-5xl">
-          Experience
-        </h2>
-        <p className="mt-4 max-w-xl text-paper/65">
-          Roles across product, agency, and internship work — shipping flows,
-          systems, and interfaces in agile teams.
-        </p>
-
-        <div className="mt-14 space-y-12">
+        <div className="space-y-12">
           {jobs.map((job) => (
             <article
               key={`${job.company}-${job.period}`}
@@ -38,9 +27,9 @@ export function Experience() {
                 <p className="text-sm font-semibold text-paper/50">
                   {job.period}
                 </p>
-                <h3 className="font-display mt-2 text-xl font-light">
+                <h2 className="font-display mt-2 text-xl font-light">
                   {job.company}
-                </h3>
+                </h2>
                 {job.context && (
                   <p className="mt-1 text-sm text-paper/50">/ {job.context}</p>
                 )}
