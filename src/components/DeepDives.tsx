@@ -81,7 +81,7 @@ export function DeepDives() {
               </div>
             </div>
             {study.img && (
-              <div className="h-200 w-full">
+              <div className="h-full md:h-200 w-full">
                 <Image
                   width={800}
                   height={800}
