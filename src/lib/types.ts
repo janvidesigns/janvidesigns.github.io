@@ -9,6 +9,7 @@ export type CaseStudy = {
   title: string;
   subtitle: string;
   headline: string;
+  img?:string;
   role: string;
   period: string;
   tags: string[];
