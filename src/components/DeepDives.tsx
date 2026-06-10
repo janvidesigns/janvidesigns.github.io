@@ -79,15 +79,12 @@ export function DeepDives() {
                 </div>
               </div>
             </div>
-
-            <div
-              className="mt-12 flex aspect-[16/7] items-center justify-center rounded-2xl border border-dashed border-line bg-bg/60"
-              aria-hidden
-            >
-              <p className="text-sm text-muted">
-                Add project visuals · {study.title}
-              </p>
-            </div>
+<div>
+            <img
+  src={`/${study.slug}.png`}
+  alt={study.title}
+  className="mt-12 w-full rounded-2xl border border-line object-cover"
+/>
           </div>
         </article>
       ))}
