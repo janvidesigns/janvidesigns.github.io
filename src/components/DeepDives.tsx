@@ -1,4 +1,5 @@
 import { caseStudies } from "@/lib/content";
+import Image from "next/image";
 import Link from "next/link";
 
 export function DeepDives() {
@@ -11,7 +12,7 @@ export function DeepDives() {
             index % 2 === 0 ? "bg-paper" : "bg-white"
           }`}
         >
-          <div className="mx-auto max-w-[90rem] px-5 md:px-10 lg:px-14">
+          <div className="mx-auto max-w-360 px-5 md:px-10 lg:px-14">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
               <div>
                 <p className="font-display text-2xl font-light text-accent md:text-3xl">
@@ -79,12 +80,17 @@ export function DeepDives() {
                 </div>
               </div>
             </div>
-<div>
-            <img
-  src={`/${study.slug}.png`}
-  alt={study.title}
-  className="mt-12 w-full rounded-2xl border border-line object-cover"
-/>
+            {study.img && (
+              <div className="h-200 w-full">
+                <Image
+                  width={800}
+                  height={800}
+                  src={study.img ?? ""}
+                  alt={study.title}
+                  className="mt-12 w-full h-full rounded-2xl object-cover"
+                />
+              </div>
+            )}
           </div>
         </article>
       ))}

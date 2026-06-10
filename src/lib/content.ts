@@ -80,28 +80,30 @@ export const caseStudies: CaseStudy[] = [
     ],
     href: site.behance,
   },
-  {
-    slug: "sport-x",
-    title: "Sport X",
-    subtitle: "Turf booking mobile app",
-    headline:
-      "End-to-end mobile flows that drove 60k+ interest and 50% NPS.",
-    role: "UX Designer",
-    period: "Aug 2023 — Nov 2023",
-    tags: ["Mobile", "Figma", "User testing", "Agile"],
-    summary:
-      "I initiated and designed an online turf-booking product in Figma — sketching, wireframing, prototyping, and user testing the full booking flow while managing delivery in an agile framework.",
-    highlights: [
-      "Generated 60k+ users' interest for the online turf-booking product",
-      "Booking flow scored 50% NPS in user testing",
-      "Delivered wireframes, prototypes, and iterative testing in agile sprints",
-    ],
-    href: site.behance,
-  },
+  // {
+  //   slug: "sport-x",
+  //   title: "Sport X",
+  //   img:"",
+  //   subtitle: "Turf booking mobile app",
+  //   headline:
+  //     "End-to-end mobile flows that drove 60k+ interest and 50% NPS.",
+  //   role: "UX Designer",
+  //   period: "Aug 2023 — Nov 2023",
+  //   tags: ["Mobile", "Figma", "User testing", "Agile"],
+  //   summary:
+  //     "I initiated and designed an online turf-booking product in Figma — sketching, wireframing, prototyping, and user testing the full booking flow while managing delivery in an agile framework.",
+  //   highlights: [
+  //     "Generated 60k+ users' interest for the online turf-booking product",
+  //     "Booking flow scored 50% NPS in user testing",
+  //     "Delivered wireframes, prototypes, and iterative testing in agile sprints",
+  //   ],
+  //   href: site.behance,
+  // },
   {
     slug: "freelancers-academy",
     title: "Freelancers Academy",
     subtitle: "Website redesign & design system",
+    img:"/case-img/frelancer.png",
     headline:
       "Mobile-first redesign and an 80+ element system for a Gen-Z audience.",
     role: "UX Designer · Intern",
@@ -121,6 +123,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "shoella",
     title: "Shoella",
     subtitle: "Customized products e-commerce",
+    img:"/case-img/shoella.png",
     headline:
       "E-commerce UX with a “test habit” feature and a scalable Figma system.",
     role: "UX Designer · Intern",
